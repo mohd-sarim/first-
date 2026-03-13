@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #e8b84b;
+      --gold-light: #f5d98a;
+      --gold-dark: #a8831e;
+      --teal: #0a4a4a;
+      --teal-mid: #0d6363;
+      --teal-light: #0f7a7a;
+      --cream: #fdf6e3;
+      --white: #fffef8;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Amiri', serif;
+    }
+
+    /* ── Sky gradient ── */
+    .sky {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, #0f7a6a 0%, #063535 40%, #021a1a 100%);
+      z-index: 0;
+    }
+
+    /* ── Stars ── */
+    .stars { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.4); }
+    }
+
+    /* ── Moon ── */
+    .moon-wrap {
+      position: fixed; top: 48px; left: 50%; transform: translateX(-50%);
+      z-index: 2; animation: moonrise 1.8s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes moonrise { from { opacity:0; transform: translateX(-50%) translateY(40px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+    .moon {
+      width: 90px; height: 90px; position: relative;
+      filter: drop-shadow(0 0 28px #e8b84b88);
+    }
+    .moon-outer {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      position: absolute;
+    }
+    .moon-bite {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: #0a4040;
+      position: absolute; top: 2px; right: -14px;
+    }
+
+    /* ── Lanterns ── */
+    .lanterns { position: fixed; top: 0; width: 100%; height: 180px; z-index: 2; pointer-events: none; }
+    .lantern-wrap {
+      position: absolute; top: 0;
+      animation: sway 4s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    .lantern-wrap:nth-child(even) { animation-direction: reverse; }
+    .string { width: 1px; height: 60px; background: var(--gold-dark); margin: 0 auto; }
+    .lantern {
+      width: 32px; height: 46px;
+      border-radius: 50% / 60%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+    .lantern::before, .lantern::after {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 6px; border-radius: 3px;
+    }
+    .lantern::before { top: -4px; }
+    .lantern::after  { bottom: -4px; }
+    .lantern-glow {
+      width: 10px; height: 14px;
+      border-radius: 50%; opacity: .9;
+      animation: flicker 1.5s ease-in-out infinite;
+    }
+    @keyframes flicker {
+      0%,100%{ opacity:.7; transform:scale(1);   }
+      50%    { opacity:1;   transform:scale(1.2); }
+    }
+    @keyframes sway {
+      0%,100%{ transform: rotate(-6deg); }
+      50%    { transform: rotate( 6deg); }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative; z-index: 10;
+      width: min(520px, 92vw);
+      background: linear-gradient(160deg, #0d5555 0%, #083030 100%);
+      border: 1px solid #e8b84b55;
+      border-radius: 4px;
+      padding: 56px 48px 48px;
+      text-align: center;
+      box-shadow: 0 0 80px #e8b84b22, 0 40px 80px #00000066;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .card.revealed { opacity: 1; transform: translateY(0); }
+
+    /* corner ornaments */
+    .card::before, .card::after {
+      content: '❋';
+      position: absolute; font-size: 22px; color: var(--gold-dark); opacity: .5;
+    }
+    .card::before { top: 12px; left: 16px; }
+    .card::after  { bottom: 12px; right: 16px; transform: rotate(180deg); }
+
+    /* inner glow band */
+    .card-inner-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, #e8b84b12 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* top border line */
+    .top-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 28px;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(28px, 6vw, 40px);
+      color: var(--gold-light);
+      letter-spacing: .04em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      justify-content: center; margin: 20px 0;
+    }
+    .divider-line { flex: 1; max-width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dark)); }
+    .divider-line:last-child { background: linear-gradient(90deg, var(--gold-dark), transparent); }
+    .divider-star { color: var(--gold); font-size: 18px; }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .08em;
+      line-height: 1.15;
+      text-shadow: 0 0 40px #e8b84b66;
+    }
+    h1 span { display: block; color: var(--gold-light); }
+
+    .tagline {
+      margin-top: 20px;
+      font-size: clamp(14px, 3vw, 17px);
+      color: #a8d8c8;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .message {
+      margin-top: 28px;
+      font-size: clamp(14px, 2.5vw, 16px);
+      color: #c8e8e0;
+      line-height: 1.9;
+    }
+
+    .bottom-line {
+      margin-top: 36px;
+    }
+    .bottom-line .crescent { font-size: 28px; color: var(--gold); }
+    .bottom-ornament {
+      margin-top: 10px;
+      font-size: 11px; letter-spacing: .25em;
+      color: var(--gold-dark); text-transform: uppercase;
+    }
+
+    @keyframes fadeup {
+      from { opacity:0; transform:translateY(14px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── Falling petals ── */
+    .petal {
+      position: fixed; top: -20px; z-index: 3; pointer-events: none;
+      font-size: 14px; opacity: .7;
+      animation: fall var(--fdur,6s) linear var(--fdelay,0s) infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity:.8; }
+      50%  { transform: translateY(50vh)  rotate(180deg) translateX(var(--swing,30px)); }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(0); opacity:0; }
+    }
+
+    /* ── Fireworks canvas ── */
+    #fireworks { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+
+    /* ── Name Input Modal ── */
+  #nameModal {
+    position: fixed; inset: 0; z-index: 110;
+    display: flex; align-items: center; justify-content: center;
+    background: #020909;
+    opacity: 0; pointer-events: none;
+    transition: opacity .4s ease;
+  }
+  #nameModal.visible {
+    opacity: 1; pointer-events: all;
+  }
+  .modal-box {
+    background: linear-gradient(160deg, #0d4040 0%, #061e1e 100%);
+    border: 1px solid #e8b84b55;
+    border-radius: 6px;
+    padding: 44px 40px 36px;
+    text-align: center;
+    width: min(400px, 88vw);
+    box-shadow: 0 0 60px #e8b84b1a, 0 30px 60px #00000088;
+    animation: modalPop .4s cubic-bezier(.34,1.56,.64,1) forwards;
+    transform: scale(0.85);
+  }
+  @keyframes modalPop {
+    to { transform: scale(1); }
+  }
+  .modal-moon {
+    font-size: 36px; margin-bottom: 12px;
+    animation: modalMoonSpin 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes modalMoonSpin {
+    0%,100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(8deg); }
+  }
+  .modal-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--gold);
+    letter-spacing: .12em;
+    margin-bottom: 6px;
+  }
+  .modal-sub {
+    font-family: 'Amiri', serif;
+    font-size: 14px;
+    color: #6aaa99;
+    letter-spacing: .1em;
+    margin-bottom: 28px;
+  }
+  .name-input-wrap {
+    position: relative; margin-bottom: 22px;
+  }
+  .name-input-wrap::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  .name-input-wrap:focus-within::after { transform: scaleX(1); }
+  #visitorName {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #2a5050;
+    padding: 10px 4px;
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    text-align: center;
+    letter-spacing: .12em;
+    outline: none;
+  }
+  #visitorName::placeholder { color: #2a6060; }
+  .modal-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 13px;
+    letter-spacing: .18em;
+    padding: 11px 32px;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: color .3s;
+  }
+  .modal-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform .35s ease;
+    z-index: -1;
+  }
+  .modal-btn:hover { color: var(--teal); }
+  .modal-btn:hover::before { transform: translateX(0); }
+  .modal-skip {
+    display: block; margin-top: 14px;
+    font-size: 12px; color: #2a5a5a;
+    cursor: pointer; letter-spacing: .15em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .modal-skip:hover { color: #5a9a8a; }
+
+  /* ── Visitor greeting on main page ── */
+  .visitor-greeting {
+    margin-bottom: 10px;
+    font-family: 'Amiri', serif;
+    font-size: clamp(16px, 3.5vw, 22px);
+    color: #a8d8c8;
+    letter-spacing: .1em;
+    opacity: 0; animation: fadeup .8s .3s ease forwards;
+  }
+  .visitor-greeting strong {
+    color: var(--gold-light);
+    font-size: 1.15em;
+  }
+  .name-tag {
+    position: fixed;
+    bottom: 20px;
+    left: 24px;
+    z-index: 20;
+    font-family: 'Amiri', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    letter-spacing: .12em;
+    opacity: 0;
+    transition: opacity 1s ease 0.8s;
+  }
+  .name-tag.revealed { opacity: 1; }
+  .name-tag span {
+    display: block;
+    font-size: 11px;
+    color: var(--gold-dark);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  /* ── Button ── */
+    .btn-wrap {
+      margin-top: 36px;
+    }
+    button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Amiri', serif;
+      font-size: 15px;
+      letter-spacing: .15em;
+      padding: 10px 28px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .3s, color .3s, box-shadow .3s;
+      text-transform: uppercase;
+    }
+    button:hover {
+      background: var(--gold);
+      color: var(--teal);
+      box-shadow: 0 0 20px #e8b84b55;
+    }
+    .share-wrap {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(232,184,75,0.15);
+      text-align: center;
+    }
+    .share-label {
+      font-family: 'Amiri', serif;
+      color: rgba(232,184,75,0.6);
+      font-size: 12px;
+      letter-spacing: .2em;
+      margin-bottom: 14px;
+    }
+    .share-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      font-family: 'Amiri', serif;
+      font-size: 13px;
+      letter-spacing: .05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+      border: none;
+    }
+    .share-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .share-btn.whatsapp  { background: #25d366; color: #fff; }
+    .share-btn.telegram  { background: #229ed9; color: #fff; }
+    .share-btn.twitter   { background: #000;    color: #fff; border: 1px solid #333; }
+    .share-btn.copy      { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  /* ── Splash Screen ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(ellipse at 50% 30%, #0e1a1a 0%, #020909 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 1s ease, transform 1s ease;
+    overflow: hidden;
+  }
+  #splash.hidden {
+    opacity: 0; pointer-events: none; transform: scale(1.05);
+  }
+
+  /* floor line */
+  .splash-floor {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 90px;
+    background: linear-gradient(180deg, transparent, #0a1010 60%, #060c0c);
+  }
+  .splash-floor-line {
+    position: absolute; bottom: 88px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(90deg, transparent, #e8b84b33, transparent);
+  }
+
+  /* name on splash */
+  .splash-name {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(13px, 2.5vw, 17px);
+    color: var(--gold-dark);
+    letter-spacing: .25em;
+    white-space: nowrap;
+    opacity: 0; animation: splashFade 1.5s 1s ease forwards;
+  }
+  .splash-name span {
+    display: block; text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 11px; letter-spacing: .3em;
+    color: #3a5a5a; margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  @keyframes splashFade {
+    from { opacity:0; transform: translateX(-50%) translateY(8px); }
+    to   { opacity:1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* lamp container */
+  .lamp-scene {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 20px;
+    opacity: 0; animation: splashFadeUp 1.2s .2s ease forwards;
+  }
+  @keyframes splashFadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* lamp glow halo */
+  .lamp-halo {
+    position: absolute;
+    top: 38px; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 100px;
+    background: radial-gradient(ellipse, #e8b84b22 0%, transparent 70%);
+    pointer-events: none;
+    transition: all .4s ease;
+  }
+  .lamp-halo.lit {
+    width: 260px; height: 180px;
+    background: radial-gradient(ellipse, #e8b84b55 0%, #e8b84b11 50%, transparent 75%);
+  }
+
+  /* SVG lamp — unified lamp+cord+bell */
+  #lampSvg { width: 180px; height: 420px; overflow: visible; cursor: grab; }
+  #lampSvg:active { cursor: grabbing; }
+
+  /* pull cord + bell */
+  .cord-wrap { cursor: grab; }
+  .cord-wrap:active { cursor: grabbing; }
+
+  /* Bell group ring animation */
+  #bellGroup {
+    transform-box: fill-box;
+    transform-origin: center top;
+    transition: transform 0.12s ease;
+  }
+  @keyframes bellRing {
+    0%   { transform: translateY(var(--bell-y,0px)) translateX(0px); }
+    20%  { transform: translateY(var(--bell-y,0px)) translateX(-3px); }
+    40%  { transform: translateY(var(--bell-y,0px)) translateX(3px); }
+    60%  { transform: translateY(var(--bell-y,0px)) translateX(-2px); }
+    80%  { transform: translateY(var(--bell-y,0px)) translateX(2px); }
+    100% { transform: translateY(var(--bell-y,0px)) translateX(0px); }
+  }
+
+  .pull-hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #3a6a5a;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    animation: blink 2.2s ease-in-out infinite;
+    opacity: 0; animation: splashFadeUp 1s 1s ease forwards, blink 2.2s 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity:.25; } 50% { opacity:.8; }
+  }
+
+  .splash-subtitle {
+    margin-top: 28px;
+    font-family: 'Amiri', serif;
+    font-size: clamp(18px, 4vw, 26px);
+    color: var(--gold-light);
+    letter-spacing: .08em;
+    opacity: 0; animation: splashFadeUp 1.2s .3s ease forwards;
+  }
+  .splash-tagline {
+    margin-top: 6px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(9px, 2vw, 12px);
+    color: #3a6060;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    opacity: 0; animation: splashFadeUp 1.2s .5s ease forwards;
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── Splash Screen ── -->
+<div id="splash">
+  <div class="splash-floor"><div class="splash-floor-line"></div></div>
+
+  <p class="splash-subtitle">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <p class="splash-tagline">✦ A Special Eid Greeting ✦</p>
+
+  <!-- Hanging Pendant Lamp + Bell -->
+  <div class="lamp-scene" style="margin-top:16px;" id="cordWrap">
+    <div class="lamp-halo" id="lampHalo"></div>
+
+    <svg id="lampSvg" viewBox="0 0 120 360" xmlns="http://www.w3.org/2000/svg" style="width:130px;height:360px;overflow:visible;cursor:grab;">
+      <defs>
+        <!-- cage metal: dark iron unlit -->
+        <linearGradient id="shadeUnlit" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#1a1008"/>
+          <stop offset="40%"  stop-color="#2e200c"/>
+          <stop offset="100%" stop-color="#0e0804"/>
+        </linearGradient>
+        <!-- cage metal: warm glow lit -->
+        <linearGradient id="shadeLit" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#8a4010"/>
+          <stop offset="35%"  stop-color="#ffd060"/>
+          <stop offset="60%"  stop-color="#fff0a0"/>
+          <stop offset="100%" stop-color="#7a3010"/>
+        </linearGradient>
+        <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fff8c0" stop-opacity="1"/>
+          <stop offset="55%"  stop-color="#ffb830" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#ff7700" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#ffe070" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#0e0804"/>
+          <stop offset="35%"  stop-color="#6a4818"/>
+          <stop offset="55%"  stop-color="#a07028"/>
+          <stop offset="100%" stop-color="#0e0804"/>
+        </linearGradient>
+        <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#c09040"/>
+          <stop offset="50%"  stop-color="#7a5018"/>
+          <stop offset="100%" stop-color="#3a2008"/>
+        </linearGradient>
+        <linearGradient id="bellGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"   stop-color="#f5d070"/>
+          <stop offset="50%"  stop-color="#b07820"/>
+          <stop offset="100%" stop-color="#5a3808"/>
+        </linearGradient>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="7" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softglow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- ══ CHAIN — 3 links from top ══ -->
+      <line x1="60" y1="0" x2="60" y2="18" stroke="#7a5018" stroke-width="1.5"/>
+      <ellipse cx="60" cy="10"  rx="3.5" ry="5.5" fill="none" stroke="#a07028" stroke-width="1.3"/>
+      <ellipse cx="60" cy="22"  rx="3.5" ry="5.5" fill="none" stroke="#a07028" stroke-width="1.3"/>
+
+      <!-- ══ TOP CAP (dome) ══ -->
+      <path d="M44 30 Q44 20 60 20 Q76 20 76 30 L74 38 Q60 34 46 38 Z" fill="url(#capGrad)"/>
+      <ellipse cx="60" cy="38" rx="14" ry="4" fill="#5a3808" stroke="#a07028" stroke-width="0.8"/>
+      <!-- cap knob -->
+      <ellipse cx="60" cy="38" rx="5" ry="2" fill="#a07028"/>
+      <!-- top ring where cage attaches -->
+      <ellipse cx="60" cy="40" rx="12" ry="3" fill="#3a2008" stroke="#c09040" stroke-width="0.7"/>
+
+      <!-- ══ CAGE BODY ══ -->
+      <!-- Outer silhouette: tall hexagonal lantern shape -->
+      <!-- Left edge -->
+      <line x1="37" y1="42" x2="34" y2="155" stroke="url(#metalGrad)" stroke-width="2.5"/>
+      <!-- Right edge -->
+      <line x1="83" y1="42" x2="86" y2="155" stroke="url(#metalGrad)" stroke-width="2.5"/>
+
+      <!-- Horizontal bands (structural rings) -->
+      <ellipse cx="60" cy="42"  rx="23" ry="5"  class="cageBand" fill="url(#shadeUnlit)" stroke="url(#metalGrad)" stroke-width="2"/>
+      <ellipse cx="60" cy="75"  rx="26" ry="5.5" class="cageBand" fill="url(#shadeUnlit)" stroke="url(#metalGrad)" stroke-width="1.8"/>
+      <ellipse cx="60" cy="115" rx="26" ry="5.5" class="cageBand" fill="url(#shadeUnlit)" stroke="url(#metalGrad)" stroke-width="1.8"/>
+      <ellipse cx="60" cy="152" rx="23" ry="5"   class="cageBand" fill="url(#shadeUnlit)" stroke="url(#metalGrad)" stroke-width="2"/>
+
+      <!-- Cage panel fill (dark tinted glass effect) -->
+      <path id="shadeFill" d="M37 42 Q60 37 83 42 L86 155 Q60 160 34 155 Z"
+            fill="#100a02" opacity="0.85"/>
+
+      <!-- Vertical bars — 5 evenly spaced -->
+      <line x1="44" y1="42" x2="42" y2="152" stroke="url(#metalGrad)" stroke-width="1.8"/>
+      <line x1="52" y1="41" x2="51" y2="152" stroke="url(#metalGrad)" stroke-width="1.4"/>
+      <line x1="60" y1="40" x2="60" y2="152" stroke="url(#metalGrad)" stroke-width="1.4"/>
+      <line x1="68" y1="41" x2="69" y2="152" stroke="url(#metalGrad)" stroke-width="1.4"/>
+      <line x1="76" y1="42" x2="78" y2="152" stroke="url(#metalGrad)" stroke-width="1.8"/>
+
+      <!-- Decorative arch cutouts — upper panel -->
+      <path d="M46 50 Q53 44 60 50 Q67 44 74 50 L74 70 Q60 66 46 70 Z"
+            fill="#1a0e04" stroke="#7a5018" stroke-width="0.7" opacity="0.7"/>
+      <!-- Decorative arch cutouts — middle panel -->
+      <path d="M46 82 Q53 76 60 82 Q67 76 74 82 L74 108 Q60 104 46 108 Z"
+            fill="#1a0e04" stroke="#7a5018" stroke-width="0.7" opacity="0.7"/>
+      <!-- Decorative arch cutouts — lower panel -->
+      <path d="M46 122 Q53 116 60 122 Q67 116 74 122 L74 144 Q60 140 46 144 Z"
+            fill="#1a0e04" stroke="#7a5018" stroke-width="0.7" opacity="0.7"/>
+
+      <!-- ══ BULB glow (inside cage) ══ -->
+      <ellipse id="innerGlow" cx="60" cy="97" rx="18" ry="22"
+               fill="url(#bulbGlow)" opacity="0" filter="url(#glow)"/>
+      <ellipse id="bulbShape" cx="60" cy="97" rx="7" ry="9" fill="#fff8c0" opacity="0"/>
+
+      <!-- light cone below cage -->
+      <path id="lightCone" d="M40 155 L14 260 H106 L80 155 Z"
+            fill="url(#coneGrad)" opacity="0"/>
+
+      <!-- ══ BOTTOM CAP ══ -->
+      <ellipse cx="60" cy="155" rx="23" ry="5" fill="#3a2008" stroke="#a07028" stroke-width="0.8"/>
+      <!-- decorative bottom finial -->
+      <line x1="60" y1="158" x2="60" y2="172" stroke="#7a5018" stroke-width="2"/>
+      <ellipse cx="60" cy="172" rx="5" ry="3"  fill="#a07028" stroke="#c09040" stroke-width="0.6"/>
+      <ellipse cx="60" cy="175" rx="3" ry="1.5" fill="#c09040"/>
+
+      <!-- ══ WIRE from bottom finial to bell ══ -->
+      <line id="pullCordLine" x1="60" y1="175" x2="60" y2="268"
+            stroke="#c8a030" stroke-width="1.3" stroke-linecap="round"/>
+
+      <!-- ══ BELL — temple style hanging ══ -->
+      <g id="bellGroup">
+        <path d="M59.2 268 Q60 264 60.8 268" fill="none" stroke="#c8921e" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="60" cy="270" rx="4.5" ry="1.8" fill="#c8921e" stroke="#e8b84b" stroke-width="0.5"/>
+        <rect x="54" y="271" width="12" height="24" fill="url(#bellGrad)" stroke="#9a6810" stroke-width="0.7"/>
+        <path d="M54 271 Q54 269 60 269 Q66 269 66 271 Z" fill="url(#bellGrad)"/>
+        <rect x="54" y="271" width="3" height="24" fill="#000" opacity="0.13"/>
+        <rect x="57" y="273" width="1.2" height="18" rx="0.5" fill="white" opacity="0.18"/>
+        <line x1="54" y1="277" x2="66" y2="277" stroke="#e8b84b" stroke-width="0.6" opacity="0.5"/>
+        <line x1="54" y1="288" x2="66" y2="288" stroke="#e8b84b" stroke-width="0.6" opacity="0.4"/>
+        <rect x="52" y="295" width="16" height="2.5" rx="0.5" fill="#c8921e"/>
+        <line x1="60" y1="284" x2="60" y2="298" stroke="#7a4e10" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="60" cy="299.5" r="2" fill="#c8921e"/>
+      </g>
+
+    </svg>
+
+    <p class="pull-hint" style="margin-top:4px;">↓ pull the bell ↓</p>
+  </div>
+
+  <div class="splash-name"><span>✦ crafted by</span>Mohd Sarim</div>
+</div>
+
+<!-- ── Name Input Modal ── -->
+<div id="nameModal">
+  <div class="modal-box">
+    <div class="modal-moon">🌙</div>
+    <p class="modal-title">Who shall receive<br>this blessing?</p>
+    <p class="modal-sub">Enter your name to personalise your Eid greeting</p>
+    <div class="name-input-wrap">
+      <input id="visitorName" type="text" placeholder="Your name here..." maxlength="30" autocomplete="off" />
+    </div>
+    <button class="modal-btn" id="modalEnterBtn">Open My Greeting ✦</button>
+    <span class="modal-skip" id="modalSkip">skip →</span>
+  </div>
+</div>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+<div class="lanterns" id="lanterns"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="name-tag"><span>✦ Created by</span>Mohd Sarim</div>
+
+<div class="card">
+  <div class="card-inner-glow"></div>
+  <div class="top-line"></div>
+
+  <p class="visitor-greeting" id="visitorGreeting" style="display:none;"></p>
+
+  <p class="arabic">عيد مبارك</p>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-star">✦</span>
+    <span class="divider-star">☽</span>
+    <span class="divider-star">✦</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <h1>Eid <span>Mubarak</span></h1>
+
+  <p class="tagline">May Allah's blessings be with you</p>
+
+  <p class="message">
+    Wishing you and your loved ones a joyful Eid<br>
+    filled with peace, happiness, and endless blessings.<br>
+    May this blessed day bring you closer to all<br>
+    that your heart desires. 🌙
+  </p>
+
+  <div class="bottom-line">
+    <div class="crescent">☽ ✨ ☾</div>
+    <div class="bottom-ornament">— Eid-ul-Fitr —</div>
+  </div>
+
+  <div class="btn-wrap">
+    <button id="celebrateBtn">🎉 Celebrate!</button>
+  </div>
+
+  <div class="share-wrap">
+    <p class="share-label">✦ Share this greeting ✦</p>
+    <div class="share-btns">
+      <a class="share-btn whatsapp" id="shareWhatsapp" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.533 5.845L.057 23.535a.75.75 0 00.916.932l5.85-1.53A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.732 9.732 0 01-4.964-1.356l-.355-.212-3.681.963.984-3.595-.232-.371A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        WhatsApp
+      </a>
+      <a class="share-btn telegram" id="shareTelegram" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a class="share-btn twitter" id="shareTwitter" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.736l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X / Twitter
+      </a>
+      <button class="share-btn copy" id="shareCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy Link
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   STEP 1 — LAMP / BELL PULL
+   ════════════════════════════════════════ */
+const splash          = document.getElementById('splash');
+const cordWrap        = document.getElementById('cordWrap');
+const lampHalo        = document.getElementById('lampHalo');
+const shadeFill       = document.getElementById('shadeFill');
+const innerGlow       = document.getElementById('innerGlow');
+const bulbShape       = document.getElementById('bulbShape');
+const lightCone       = document.getElementById('lightCone');
+const bellGroup       = document.getElementById('bellGroup');
+const pullCordLine    = document.getElementById('pullCordLine');
+
+/* STEP 2 — NAME MODAL */
+const nameModal       = document.getElementById('nameModal');
+const visitorNameInput= document.getElementById('visitorName');
+const modalEnterBtn   = document.getElementById('modalEnterBtn');
+const modalSkip       = document.getElementById('modalSkip');
+
+/* STEP 3 — MAIN PAGE */
+const visitorGreeting = document.getElementById('visitorGreeting');
+
+/* ── state ── */
+let bellPulled  = false;
+let isDragging  = false;
+let startY      = 0;
+let pullDist    = 0;
+let bellRinging = false;
+const PULL_THRESHOLD = 52;
+
+/* ── helpers ── */
+function ringBell(currentY) {
+  if (bellRinging) return;
+  bellRinging = true;
+  // sync the CSS variable so animation translateY matches current drag offset
+  bellGroup.style.setProperty('--bell-y', (currentY || 0) + 'px');
+  bellGroup.style.animation = 'none';
+  void bellGroup.offsetWidth;
+  bellGroup.style.animation = 'bellRing .35s ease';
+  setTimeout(() => {
+    bellRinging = false;
+    bellGroup.style.animation = 'none';
+  }, 380);
+}
+
+function lightOn() {
+  // Light up cage horizontal bands
+  document.querySelectorAll('.cageBand').forEach(el => {
+    el.setAttribute('fill', 'url(#shadeLit)');
+  });
+  shadeFill.setAttribute('fill', 'rgba(255,200,60,0.18)');
+  innerGlow.setAttribute('opacity', '0.95');
+  bulbShape.setAttribute('opacity', '1');
+  lightCone.setAttribute('opacity', '1');
+  lampHalo.classList.add('lit');
+}
+
+/* ── pull handlers ── */
+function onPullStart(e) {
+  if (bellPulled) return;
+  isDragging = true;
+  startY = e.touches ? e.touches[0].clientY : e.clientY;
+  e.preventDefault();
+}
+
+function onPullMove(e) {
+  if (!isDragging || bellPulled) return;
+  const y = e.touches ? e.touches[0].clientY : e.clientY;
+  pullDist = Math.max(0, y - startY);
+  const extra = Math.min(pullDist, 70);
+  // always keep bell purely moving down — no animation during drag
+  bellGroup.style.animation = 'none';
+  bellGroup.style.transform = `translateY(${extra}px)`;
+  pullCordLine.setAttribute('y2', 268 + extra);
+  // ring once when user first pulls enough
+  if (pullDist > 18 && !bellRinging) ringBell(extra);
+  if (pullDist >= PULL_THRESHOLD) {
+    isDragging = false;
+    onBellTriggered();
+  }
+  e.preventDefault();
+}
+
+function onPullEnd() {
+  if (!isDragging) return;
+  isDragging = false;
+  if (!bellPulled) {
+    bellGroup.style.animation = 'none';
+    bellGroup.style.transform = 'translateY(0)';
+    pullCordLine.setAttribute('y2', '268');
+    pullDist = 0;
+  }
+}
+
+/* ── STEP 1 → 2: bell triggered → show name modal ── */
+function onBellTriggered() {
+  if (bellPulled) return;
+  bellPulled = true;
+
+  ringBell();
+  lightOn();
+
+  setTimeout(() => {
+    nameModal.classList.add('visible');
+    setTimeout(() => visitorNameInput.focus(), 100);
+    splash.classList.add('hidden');
+    setTimeout(() => { splash.style.display = 'none'; }, 1000);
+  }, 700);
+}
+
+/* ── STEP 2 → 3: name submitted → open main page ── */
+function openMainPage() {
+  const name = visitorNameInput.value.trim();
+  nameModal.classList.remove('visible');
+  setTimeout(() => { nameModal.style.display = 'none'; }, 500);
+
+  if (name) {
+    visitorGreeting.innerHTML = `Assalamu Alaikum, <strong>${name}</strong> \uD83C\uDF19`;
+    visitorGreeting.style.display = 'block';
+  }
+
+  const card = document.querySelector('.card');
+  const nameTag = document.querySelector('.name-tag');
+  setTimeout(() => {
+    card.classList.add('revealed');
+    nameTag.classList.add('revealed');
+  }, 100);
+
+  setTimeout(autoFirework, 600);
+}
+
+/* ── event listeners ── */
+cordWrap.addEventListener('mousedown',  onPullStart);
+cordWrap.addEventListener('touchstart', onPullStart, { passive: false });
+window.addEventListener('mousemove',   onPullMove);
+window.addEventListener('touchmove',   onPullMove,  { passive: false });
+window.addEventListener('mouseup',     onPullEnd);
+window.addEventListener('touchend',    onPullEnd);
+
+/* click bell directly as shortcut */
+bellGroup.addEventListener('click', () => { if (!bellPulled) onBellTriggered(); });
+
+modalEnterBtn.addEventListener('click', openMainPage);
+modalSkip.addEventListener('click', openMainPage);
+visitorNameInput.addEventListener('keydown', e => { if (e.key === 'Enter') openMainPage(); });
+
+/* ── Stars ── */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 140; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + .5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    --dur:${2+Math.random()*4}s;
+    --delay:${Math.random()*4}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+/* ── Lanterns ── */
+const lanternEl = document.getElementById('lanterns');
+const colors = [
+  ['#c0392b','#e74c3c','#ff6b6b'],
+  ['#e8b84b','#f5d98a','#fff176'],
+  ['#1a6b4a','#27ae60','#6fcf97'],
+  ['#8e44ad','#9b59b6','#d7a2e8'],
+  ['#c0392b','#e67e22','#f39c12'],
+  ['#1565c0','#1976d2','#64b5f6'],
+];
+const positions = [4,14,26,38,50,62,74,86,96];
+positions.forEach((p, i) => {
+  const c = colors[i % colors.length];
+  const wrap = document.createElement('div');
+  wrap.className = 'lantern-wrap';
+  wrap.style.left = p + '%';
+  wrap.style.animationDelay = (i * .3) + 's';
+  wrap.innerHTML = `
+    <div class="string"></div>
+    <div class="lantern" style="background:${c[0]};color:${c[2]};">
+      <div class="lantern-glow" style="background:${c[2]};box-shadow:0 0 10px ${c[2]};"></div>
+    </div>
+  `;
+  // ::before / ::after background via inline style
+  const ln = wrap.querySelector('.lantern');
+  ln.style.setProperty('--cap', c[1]);
+  lanternEl.appendChild(wrap);
+});
+// patch lantern caps (using CSS workaround via extra divs)
+document.querySelectorAll('.lantern').forEach((ln, i) => {
+  const c = colors[i % colors.length];
+  const top = document.createElement('div');
+  top.style.cssText = `position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:22px;height:6px;border-radius:3px;background:${c[1]};`;
+  const bot = document.createElement('div');
+  bot.style.cssText = `position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:22px;height:6px;border-radius:3px;background:${c[1]};`;
+  ln.appendChild(top); ln.appendChild(bot);
+});
+
+/* ── Petals ── */
+const petalChars = ['✿','❀','❁','✾','⚘'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+  const swing = (Math.random() > .5 ? 1 : -1) * (20 + Math.random()*60);
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    color:${['#e8b84b','#f5d98a','#c8e8e0','#a8d8c8'][Math.floor(Math.random()*4)]};
+    --fdur:${5+Math.random()*6}s;
+    --fdelay:${Math.random()*8}s;
+    --swing:${swing}px;
+  `;
+  document.body.appendChild(p);
+}
+
+/* ── Fireworks ── */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function randomColor() {
+  const palette = ['#e8b84b','#f5d98a','#c8e8e0','#ff8a65','#ce93d8','#80deea','#ffffff'];
+  return palette[Math.floor(Math.random()*palette.length)];
+}
+
+function burst(x, y) {
+  const count = 80 + Math.floor(Math.random() * 40);
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 / count) * i;
+    const speed = 1.5 + Math.random() * 4;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color: randomColor(),
+      size: 1.5 + Math.random() * 2.5,
+      gravity: 0.06 + Math.random() * 0.04,
+      drag: 0.96,
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.alpha > 0.02);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vy += p.gravity;
+    p.vx *= p.drag; p.vy *= p.drag;
+    p.alpha -= 0.016;
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* auto bursts — called after splash dismissed */
+let autoCount = 0;
+function autoFirework() {
+  if (autoCount >= 6) return;
+  const x = 80 + Math.random() * (window.innerWidth - 160);
+  const y = 60 + Math.random() * (window.innerHeight * .45);
+  burst(x, y);
+  autoCount++;
+  setTimeout(autoFirework, 400 + Math.random()*600);
+}
+
+/* celebrate button */
+document.getElementById('celebrateBtn').addEventListener('click', () => {
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      burst(
+        80 + Math.random() * (window.innerWidth - 160),
+        60 + Math.random() * (window.innerHeight * .5)
+      );
+    }, i * 200);
+  }
+});
+
+/* ── SHARE BUTTONS ── */
+function getShareURL() {
+  return window.location.href;
+}
+function getShareText() {
+  return '🌙 Eid Mubarak! Wishing you peace, joy and blessings this Eid-ul-Fitr 🕌✨ Open your greeting:';
+}
+
+document.getElementById('shareWhatsapp').addEventListener('click', function(e) {
+  e.preventDefault();
+  const url = `https://wa.me/?text=${encodeURIComponent(getShareText() + ' ' + getShareURL())}`;
+  window.open(url, '_blank');
+});
+
+document.getElementById('shareTelegram').addEventListener('click', function(e) {
+  e.preventDefault();
+  const url = `https://t.me/share/url?url=${encodeURIComponent(getShareURL())}&text=${encodeURIComponent(getShareText())}`;
+  window.open(url, '_blank');
+});
+
+document.getElementById('shareTwitter').addEventListener('click', function(e) {
+  e.preventDefault();
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(getShareText())}&url=${encodeURIComponent(getShareURL())}`;
+  window.open(url, '_blank');
+});
+
+document.getElementById('shareCopy').addEventListener('click', function() {
+  const btn = this;
+  navigator.clipboard.writeText(getShareURL()).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Copied!';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--teal)';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  }).catch(() => {
+    // fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = getShareURL();
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Link'; }, 2000);
+  });
+});
+</script>
+</body>
+</html>
